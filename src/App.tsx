@@ -100,7 +100,7 @@ function SkillProgress({ name, level }: { name: string; level: number }) {
   return (
     <div
       ref={progressRef}
-      className="bg-black/[0.07] dark:bg-white/[0.1] rounded-full h-1.5 overflow-hidden"
+      className="bg-black/[0.07] dark:bg-white/[0.1] rounded-full h-1.5 overflow-hidden transition-colors duration-500"
       role="progressbar"
       aria-label={`${name}: ${getSkillLabel(level)}`}
       aria-valuemin={0}
@@ -108,7 +108,7 @@ function SkillProgress({ name, level }: { name: string; level: number }) {
       aria-valuenow={level}
     >
       <div
-        className="bg-gradient-to-r from-[#416bd8] to-[#8fb2ff] rounded-full h-full transition-[width] motion-reduce:transition-none duration-1000 ease-out"
+        className="bg-gradient-to-r from-primary to-[#8fb2ff] rounded-full h-full transition-[width] motion-reduce:transition-none duration-1000 ease-out"
         style={{ width: isVisible ? `${level}%` : "0%" }}
       />
     </div>
@@ -318,12 +318,10 @@ function App() {
 
   return (
     <div
-      className={`site-shell relative isolate min-h-screen overflow-x-clip transition-colors duration-500 ${
-        isDark ? "bg-[#141713] text-[#f4f2e9]" : "bg-[#f7f6f2] text-[#20251f]"
-      }${isDark ? " dark" : ""}`}
+      className={`site-shell relative isolate min-h-screen overflow-x-clip bg-background text-foreground transition-colors duration-500${isDark ? " dark" : ""}`}
     >
       <div className="scroll-progress" aria-hidden="true" />
-      <header className="top-0 z-50 sticky bg-[#f7f6f2]/70 dark:bg-[#141713]/70 backdrop-blur-md border-black/[0.06] dark:border-white/[0.08] border-b w-full site-header">
+      <header className="top-0 z-50 sticky bg-background/70 backdrop-blur-md border-black/[0.06] dark:border-white/[0.08] border-b w-full transition-colors duration-500 site-header">
         <div className="flex justify-between items-center mx-auto px-5 sm:px-8 lg:px-12 py-3.5 w-full max-w-[1320px]">
           <a
             href="#home"
@@ -453,7 +451,7 @@ function App() {
             </div>
             <h1 className="max-w-[740px] font-medium text-[clamp(3.35rem,8vw,7.3rem)] leading-[0.94] tracking-[-0.075em]">
               Building the systems behind{" "}
-              <span className="font-serif font-normal text-[#416bd8] dark:text-[#8fb2ff] italic">
+              <span className="font-serif font-normal text-primary italic">
                 digital experiences.
               </span>
             </h1>
@@ -485,7 +483,7 @@ function App() {
               Scroll to explore
               <span
                 aria-hidden="true"
-                className="text-[#416bd8] scroll-cue-arrow"
+                className="text-primary scroll-cue-arrow"
               >
                 ↓
               </span>
@@ -523,7 +521,7 @@ function App() {
               </div>
               <div className="top-[12%] right-[11%] absolute border border-white/20 rounded-full w-7 h-7 hero-crosshair" />
             </div>
-            <div className="-bottom-5 -left-2 sm:-left-8 absolute bg-[#f7f6f2]/90 dark:bg-[#242821]/90 shadow-xl backdrop-blur-md px-4 py-3 border border-black/5 dark:border-white/10 rounded-xl hero-note">
+            <div className="-bottom-5 -left-2 sm:-left-8 absolute bg-background/90 dark:bg-[#242821]/90 shadow-xl backdrop-blur-md px-4 py-3 border border-black/5 dark:border-white/10 rounded-xl hero-note">
               <p className="text-[#858980] text-[9px] uppercase tracking-[0.16em]">
                 Currently exploring
               </p>
@@ -541,12 +539,12 @@ function App() {
           <div className="mx-auto px-5 sm:px-8 lg:px-12 py-20 md:py-28 w-full max-w-[1320px]">
             <div className="flex justify-between items-end gap-5 mb-10 sm:mb-14">
               <div>
-                <p className="mb-3 font-semibold text-[#416bd8] text-[10px] dark:text-[#8fb2ff] uppercase tracking-[0.2em]">
+                <p className="mb-3 font-semibold text-primary text-[10px] uppercase tracking-[0.2em]">
                   A few things I made
                 </p>
                 <h2 className="font-medium text-4xl sm:text-5xl tracking-[-0.06em]">
                   Selected work
-                  <span className="text-[#416bd8] dark:text-[#8fb2ff]">.</span>
+                  <span className="text-primary">.</span>
                 </h2>
               </div>
               <div className="flex items-center gap-2 mb-1">
@@ -639,13 +637,13 @@ function App() {
                             </div>
                           </div>
                         ) : (
-                          <div className="absolute inset-0 bg-[#e6e9e1] dark:bg-[#252a23] overflow-hidden group-hover:scale-[1.03] transition-transform duration-700">
-                            <div className="-top-[18%] -right-[10%] absolute bg-[#dce4ce] dark:bg-[#353d30] rounded-full w-[65%] h-[75%]" />
+                          <div className="absolute inset-0 bg-[#e6e9e1] overflow-hidden group-hover:scale-[1.03] transition-transform duration-700">
+                            <div className="-top-[18%] -right-[10%] absolute bg-[#dce4ce] rounded-full w-[65%] h-[75%]" />
                             <div className="-bottom-[32%] -left-[10%] absolute bg-[#8fb2ff]/70 rounded-full w-[75%] h-[72%]" />
-                            <div className="top-[12%] left-[10%] absolute text-[#656961] text-[9px] dark:text-[#c2c8bc] uppercase tracking-[0.2em]">
+                            <div className="top-[12%] left-[10%] absolute text-[#656961] text-[9px] uppercase tracking-[0.2em]">
                               FNP / in progress
                             </div>
-                            <div className="top-[38%] left-[10%] z-10 absolute max-w-[70%] font-medium text-[#20251f] text-[clamp(1.7rem,4vw,3rem)] dark:text-[#f4f2e9] leading-[0.9] tracking-[-0.08em]">
+                            <div className="top-[38%] left-[10%] z-10 absolute max-w-[70%] font-medium text-[#20251f] text-[clamp(1.7rem,4vw,3rem)] leading-[0.9] tracking-[-0.08em]">
                               Something
                               <br />
                               new is
@@ -654,7 +652,7 @@ function App() {
                                 taking shape.
                               </span>
                             </div>
-                            <div className="right-[10%] bottom-[12%] z-10 absolute place-items-center grid bg-[#f7f6f2] dark:bg-[#141713] rounded-full w-12 h-12 text-[#416bd8] dark:text-[#8fb2ff] rotate-12">
+                            <div className="right-[10%] bottom-[12%] z-10 absolute place-items-center grid bg-[#f7f6f2] rounded-full w-12 h-12 text-[#416bd8] rotate-12">
                               <ArrowIcon diagonal />
                             </div>
                           </div>
@@ -698,7 +696,7 @@ function App() {
                   onClick={() => emblaApi?.scrollTo(index)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     projectIndex === index
-                      ? "w-8 bg-[#416bd8] dark:bg-[#8fb2ff]"
+                      ? "w-8 bg-primary"
                       : "w-1.5 bg-black/20 hover:bg-black/40 dark:bg-white/20 dark:hover:bg-white/40"
                   }`}
                 />
@@ -713,14 +711,14 @@ function App() {
         >
           <div className="gap-10 md:gap-20 grid md:grid-cols-[0.7fr_1.3fr] mx-auto px-5 sm:px-8 lg:px-12 py-20 md:py-28 w-full max-w-[1320px]">
             <div>
-              <p className="mb-3 font-semibold text-[#416bd8] text-[10px] dark:text-[#8fb2ff] uppercase tracking-[0.2em]">
+              <p className="mb-3 font-semibold text-primary text-[10px] uppercase tracking-[0.2em]">
                 Skills & toolkit
               </p>
               <h2 className="font-medium text-4xl sm:text-5xl leading-[1.05] tracking-[-0.06em]">
                 Things I work
                 <br />
                 with
-                <span className="text-[#416bd8] dark:text-[#8fb2ff]">.</span>
+                <span className="text-primary">.</span>
               </h2>
               <p className="mt-5 max-w-[340px] text-[#656961] dark:text-[#a9aea2] text-sm leading-6">
                 Dari backend dan API hingga web, aplikasi, serta game.
@@ -751,7 +749,7 @@ function App() {
           className="gap-8 md:gap-20 grid md:grid-cols-[0.7fr_1.3fr] mx-auto px-5 sm:px-8 lg:px-12 py-20 md:py-28 w-full max-w-[1320px]"
         >
           <div>
-            <p className="mb-3 font-semibold text-[#416bd8] text-[10px] dark:text-[#8fb2ff] uppercase tracking-[0.2em]">
+            <p className="mb-3 font-semibold text-primary text-[10px] uppercase tracking-[0.2em]">
               A little about me
             </p>
             <h2 className="font-medium text-4xl sm:text-5xl leading-[1.05] tracking-[-0.06em]">

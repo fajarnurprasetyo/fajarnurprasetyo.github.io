@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+}
+
+:root {
+  --background: #f7f6f2;
+  --foreground: #20251f;
+  --primary: #416bd8;
+}
+
+.dark {
+  --background: #141713;
+  --foreground: #f4f2e9;
+  --primary: #8fb2ff;
+}
+
 @layer theme {
   @keyframes rise-in {
     from {
@@ -85,7 +103,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #416bd8;
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 
@@ -165,7 +183,7 @@
     inset: 0 auto auto 0;
     width: var(--scroll-progress, 0%);
     height: 2px;
-    background: linear-gradient(90deg, #416bd8, #8fb2ff);
+    background: linear-gradient(90deg, var(--color-primary), #8fb2ff);
     box-shadow: 0 0 12px rgb(65 107 216 / 45%);
     pointer-events: none;
     transition: width 100ms linear;
@@ -306,11 +324,7 @@
   }
 
   .carousel-container {
-    --carousel-fade-color: #f7f6f2;
-  }
-
-  .dark .carousel-container {
-    --carousel-fade-color: #141713;
+    --carousel-fade-color: var(--background);
   }
 
   .carousel-container::before,
@@ -321,16 +335,18 @@
     bottom: 0;
     width: calc(var(--spacing) * 12);
     z-index: 1;
+    background-color: var(--carousel-fade-color);
+    transition: background-color 500ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .carousel-container::before {
     left: 0;
-    background-image: linear-gradient(90deg, var(--carousel-fade-color), transparent);
+    mask-image: linear-gradient(90deg, black, transparent);
   }
 
   .carousel-container::after {
     right: 0;
-    background-image: linear-gradient(90deg, transparent, var(--carousel-fade-color));
+    mask-image: linear-gradient(90deg, transparent, black);
   }
 
   .project-art {
