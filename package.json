@@ -11,8 +11,11 @@
     "deploy:gh": "gh-pages -d dist"
   },
   "dependencies": {
+    "embla-carousel-react": "^8.6.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-fast-marquee": "^1.6.5",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
